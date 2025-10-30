@@ -1,0 +1,104 @@
+<template>
+  <section id="about" class="about">
+    <div class="about__image">
+      <img src="../assets/aboutImage.jpg" class="about__image-img" alt="" />
+    </div>
+    <div class="about__content">
+      <h2 class="about__content-tittle">About me</h2>
+      <p class="about__content-description">
+        Hi, I'm Boris! Frontend developer from Grodno, Belarus. I can develop responsive websites
+        from scratch and turn them into modern user-friendly web applications. Transforming my
+        creativity and knowledge into websites has been my passion for over a year. I help different
+        clients make a name for themselves online. I am always eager to learn about the latest
+        technologies and frameworks.
+      </p>
+      <button class="about__content-button" @click="openCV">View My CV</button>
+    </div>
+  </section>
+</template>
+
+<script setup>
+import CV from '../assets/CV.pdf'
+const openCV = () => {
+  window.open(CV, '_blank')
+}
+</script>
+
+<style scoped>
+.about {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  padding: 6rem 2rem;
+  max-width: 80rem;
+  margin: 0 auto;
+  color: #ddd;
+}
+
+.about__content {
+  flex: 2;
+  max-width: 37.5rem;
+}
+
+.about__content-tittle {
+  font-size: 2.5rem;
+  color: #fbff00;
+  font-family: 'Roboto', sans-serif;
+  margin-bottom: 1rem;
+}
+
+.about__content-description {
+  font-size: 1.25rem;
+  line-height: 1.5;
+  text-align: justify;
+  color: #999;
+  font-family: 'Roboto', sans-serif;
+  margin-bottom: 1rem;
+}
+
+.about__image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.about__image-img {
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  object-fit: cover;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.5));
+  transition: transform 0.3s ease;
+}
+
+.about__image-img:hover {
+  transform: scale(1.05);
+}
+
+.about__content-button {
+  background-color: #fbff00;
+  color: #000;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.about__content-button:hover {
+  background-color: #e6e600;
+}
+
+@media (max-width: 900px) {
+  .about {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about__content {
+    max-width: 90%;
+  }
+}
+</style>
