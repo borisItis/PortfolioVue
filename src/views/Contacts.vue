@@ -9,12 +9,27 @@
 import ContactForm from '../components/ContactForm.vue'
 </script>
 
-<style scoped>
+<style lang="scss" scoped>
+$accent: #fbff00;
+$font: 'Roboto', sans-serif;
+
 .form__tittle {
   text-align: center;
   font-size: 2.5rem;
-  color: #fbff00;
-  font-family: 'Roboto', sans-serif;
+  color: $accent;
+  font-family: $font;
   margin-bottom: 1rem;
+
+  @media (max-width: 1024px) {
+    font-size: 2.2rem;
+  }
+
+  @media (max-width: 768px) {
+    font-size: 2rem;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 1.75rem;
+  }
 }
 </style>
