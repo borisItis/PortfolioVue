@@ -1,44 +1,46 @@
 <template>
   <footer class="footer">
-    <p class="copyright">Designed & built by Boris Bovkunovich ©2024</p>
+    <p class="copyright">Designed & built by Boris Bovkunovich © {{ new Date().getFullYear() }}</p>
   </footer>
 </template>
 
-<style lang="scss" scoped>
-$gray: #999;
-$white: #fff;
-$accent: #ffd700;
-
+<style scoped>
 .footer {
   padding: 2rem 1rem;
   text-align: center;
-  color: $gray;
+  color: #999;
   font-size: 0.875rem;
   font-family: 'Roboto', sans-serif;
   background-color: #0a0a0a;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
 
-  .copyright {
-    margin-top: 1rem;
-    color: $gray;
-    font-size: 0.875rem;
-  }
+.footer .copyright {
+  margin-top: 1rem;
+  color: #999;
+  font-size: 0.875rem;
+}
 
-  @media (max-width: 1024px) {
+@media (max-width: 1024px) {
+  .footer {
     font-size: 0.85rem;
   }
+}
 
-  @media (max-width: 768px) {
+@media (max-width: 768px) {
+  .footer {
     padding: 1.5rem 1rem;
   }
+}
 
-  @media (max-width: 480px) {
+@media (max-width: 480px) {
+  .footer {
     padding: 1.25rem 0.5rem;
     font-size: 0.75rem;
+  }
 
-    .copyright {
-      font-size: 0.8rem;
-    }
+  .footer .copyright {
+    font-size: 0.8rem;
   }
 }
 </style>

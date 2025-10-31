@@ -12,79 +12,79 @@ defineProps({
 })
 </script>
 
-<style lang="scss" scoped>
-$bg-color: #f5f5f5;
-$text-color: #000;
-$shadow: rgba(0, 0, 0, 0.05);
-$font: 'Roboto', sans-serif;
-
+<style scoped>
 .project-card {
-  background: $bg-color;
+  background: #f5f5f5;
   border-radius: 0.75rem;
   width: 75%;
-  box-shadow: 0 2px 8px $shadow;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease;
+}
 
-  &:hover {
-    cursor: pointer;
-    transform: translateY(-4px);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
-  }
+.project-card:hover {
+  cursor: pointer;
+  transform: translateY(-4px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
 
-  &__image {
-    width: 100%;
-    height: 23.438rem;
-    margin-bottom: 1rem;
-    border-top-left-radius: 0.75rem;
-    border-top-right-radius: 0.75rem;
-    object-fit: cover;
-  }
+.project-card__image {
+  width: 100%;
+  height: 23.438rem;
+  margin-bottom: 1rem;
+  border-top-left-radius: 0.75rem;
+  border-top-right-radius: 0.75rem;
+}
 
-  &__title {
-    text-align: center;
-    color: $text-color;
-    font-weight: 600;
-    font-family: $font;
-    font-size: 1.5rem;
-    margin-bottom: 0.5rem;
-  }
+.project-card__title {
+  text-align: center;
+  color: #000;
+  font-weight: 600;
+  font-family: 'Roboto', sans-serif;
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
 
-  @media (max-width: 1024px) {
+@media (max-width: 1024px) {
+  .project-card {
     width: 85%;
-
-    &__image {
-      height: 20rem;
-    }
-
-    &__title {
-      font-size: 1.4rem;
-    }
   }
 
-  @media (max-width: 768px) {
-    width: 90%;
-
-    &__image {
-      height: 18rem;
-    }
-
-    &__title {
-      font-size: 1.25rem;
-    }
+  .project-card__image {
+    height: 20rem;
   }
 
-  @media (max-width: 480px) {
+  .project-card__title {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .project-card {
     width: 100%;
+  }
 
-    &__image {
-      height: 15rem;
-    }
+  .project-card__image {
+    height: 18rem;
+  }
 
-    &__title {
-      font-size: 1.1rem;
-    }
+  .project-card__title {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .project-card {
+    width: 100%;
+  }
+
+  .project-card__image {
+    height: 15rem;
+  }
+
+  .project-card__title {
+    font-size: 1.1rem;
   }
 }
 </style>

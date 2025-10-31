@@ -29,6 +29,9 @@ import ProjectCard from '../components/ProjectCard.vue'
 import HouseImage from '../assets/House.jpg'
 import BodyImage from '../assets/bodyShape.jpg'
 import BmiImage from '../assets/BMI.jpg'
+import DessertImage from '../assets/DessertCart.jpg'
+import LuxuryImage from '../assets/LuxoryCars.jpg'
+import FormImage from '../assets/formajpg.jpg'
 
 const projects = [
   {
@@ -55,6 +58,30 @@ const projects = [
       'BMI Calculator using JavaScript allows users to input their weight and height to calculate their Body Mass Index (BMI).',
     link: 'https://borisitis.github.io/BMI-Calculator/calculator.html',
   },
+  {
+    id: 4,
+    title: 'Dessert Cards',
+    image: DessertImage,
+    description:
+      'Кросс//Адаптивная целевая секция Desserts с использовании css/grid и flexbox. Сделано с использованием HTML, CSS и JavaScript',
+    link: 'https://borisitis.github.io/Desserts-Cart/',
+  },
+  {
+    id: 5,
+    title: 'Luxury Cars',
+    image: LuxuryImage,
+    description:
+      'Luxory cars сделано с использованием HTML, CSS и JavaScript, с использованием такого фреймворка как Angular. Кросс//Адаптивная целевая секция с использованием css/grid и flexbox. ',
+    link: 'https://borisitis.github.io/cars/',
+  },
+  {
+    id: 6,
+    title: 'Registration form',
+    image: FormImage,
+    description:
+      'Регистрационная форма, использующая JavaScript, позволяет пользователям вводить свои данные для регистрации. Форма включает поля для имени, адреса электронной почты, пароля и флажок для принятия условий.',
+    link: 'https://borisitis.github.io/forma/Form.html',
+  },
 ]
 
 const selectedProject = ref(null)
@@ -68,153 +95,162 @@ const closeModal = () => {
 }
 </script>
 
-<style lang="scss" scoped>
-$accent: #fbff00;
-$accent-light: #dfe208;
-$font: 'Roboto', sans-serif;
-$bg-light: #fff;
-$shadow: rgba(0, 0, 0, 0.2);
-@use 'sass:color';
-
+<style scoped>
 .projects {
   padding: 6rem 2rem;
   max-width: 90rem;
   margin: 0 auto;
+}
 
-  &__tittle {
-    font-size: 2.5rem;
-    color: $accent;
-    font-family: $font;
-    margin: 0 0 2rem 2rem;
+.projects__tittle {
+  font-size: 2.5rem;
+  color: #fbff00;
+  font-family: 'Roboto', sans-serif;
+  margin: 0 0 2rem 2rem;
+}
+
+.projects__list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.projects__modal-overlay {
+  background-color: #fff;
+  width: 90%;
+  max-width: 500px;
+  max-height: 80vh;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+.projects__modal-overlay h2 {
+  font-size: 1.5rem;
+  font-family: 'Roboto', sans-serif;
+  margin-bottom: 1rem;
+}
+
+.projects__modal-overlay p {
+  font-size: 1rem;
+  color: #333;
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+
+.projects__modal-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.projects__modal-link,
+.modal-close {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.5rem 1.5rem;
+  background-color: #dfe208;
+  color: #000;
+  border: none;
+  border-radius: 0.25rem;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1.2;
+  transition: background-color 0.3s ease;
+}
+
+.projects__modal-link:hover,
+.modal-close:hover {
+  background-color: #c5ca07;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+@media (max-width: 1024px) {
+  .projects {
+    padding: 5rem 2rem;
   }
 
-  &__list {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  .projects__tittle {
+    font-size: 2.2rem;
+    margin-left: 1rem;
+  }
+
+  .projects__modal-overlay {
+    padding: 1.5rem;
+    max-width: 450px;
+  }
+}
+
+@media (max-width: 768px) {
+  .projects {
+    padding: 4rem 1.5rem;
+  }
+
+  .projects__tittle {
+    font-size: 2rem;
+    text-align: center;
+    margin-left: 0;
+  }
+
+  .projects__list {
+    grid-template-columns: repeat(2, 1fr);
+    width: 90%;
+    margin: 0 auto;
     gap: 1.5rem;
   }
 
-  &__modal-overlay {
-    background-color: $bg-light;
-    width: 90%;
-    max-width: 500px;
-    max-height: 80vh;
-    padding: 2rem;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px $shadow;
-    text-align: center;
-
-    h2 {
-      font-size: 1.5rem;
-      font-family: $font;
-      margin-bottom: 1rem;
-    }
-
-    p {
-      font-size: 1rem;
-      color: #333;
-      margin-bottom: 1rem;
-      line-height: 1.5;
-    }
+  .projects__modal-overlay {
+    width: 95%;
+    padding: 1.25rem;
   }
 
-  &__modal-buttons {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 1rem;
-    margin-top: 1.5rem;
-  }
-
-  &__modal-link,
+  .projects__modal-link,
   .modal-close {
-    display: inline-block;
-    margin-top: 1rem;
-    padding: 0.5rem 1.5rem;
-    background-color: $accent-light;
-    color: #000;
-    border: none;
-    border-radius: 0.25rem;
-    cursor: pointer;
-    font-size: 1rem;
-    line-height: 1.2;
-    transition: background-color 0.3s ease;
-
-    &:hover {
-      background-color: color.adjust($accent-light, $lightness: -10%);
-    }
+    font-size: 0.95rem;
+    padding: 0.5rem 1.25rem;
   }
+}
 
-  .modal-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.5);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 1000;
-  }
-
-  @media (max-width: 1024px) {
-    padding: 5rem 2rem;
-
-    &__tittle {
-      font-size: 2.2rem;
-      margin-left: 1rem;
-    }
-
-    &__modal-overlay {
-      padding: 1.5rem;
-      max-width: 450px;
-    }
-  }
-
-  @media (max-width: 768px) {
-    padding: 4rem 1.5rem;
-
-    &__tittle {
-      font-size: 2rem;
-      text-align: center;
-      margin-left: 0;
-    }
-
-    &__modal-overlay {
-      width: 95%;
-      padding: 1.25rem;
-    }
-
-    &__modal-link,
-    .modal-close {
-      font-size: 0.95rem;
-      padding: 0.5rem 1.25rem;
-    }
-  }
-
-  @media (max-width: 480px) {
+@media (max-width: 480px) {
+  .projects {
     padding: 3rem 1rem;
+  }
 
-    &__tittle {
-      font-size: 1.75rem;
-    }
+  .projects__tittle {
+    font-size: 1.75rem;
+  }
 
-    &__list {
-      gap: 1rem;
-    }
+  .projects__list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    width: 100%;
+  }
 
-    &__modal-overlay {
-      width: 95%;
-      padding: 1rem;
-      border-radius: 6px;
-    }
+  .projects__modal-overlay {
+    width: 95%;
+    padding: 1rem;
+    border-radius: 6px;
+  }
 
-    &__modal-link,
-    .modal-close {
-      font-size: 0.9rem;
-      padding: 0.4rem 1rem;
-    }
+  .projects__modal-link,
+  .modal-close {
+    font-size: 0.9rem;
+    padding: 0.4rem 1rem;
   }
 }
 </style>

@@ -26,5 +26,6 @@ import Footer from '../components/Footer.vue'
   margin: 0 auto;
   padding: 2rem 1rem;
   width: 100%;
+  display: block;
 }
 </style>
